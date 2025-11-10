@@ -1,0 +1,62 @@
+Roteiro E2E — Avaliação: Mercado de Carbono
+Contexto (1 parágrafo)
+
+Avaliação de situação de emissões para um emissor do setor industria. Objetivo: determinar classificação de risco (baixo/médio/alto), recomendações (reduzir, comprar créditos, etc.), quantos créditos sugeridos e qual grupo deve tratar o caso. Cenário: Emissão reportada = 1500 tCO2e, Compensações anteriores = 200 tCO2e, possui plano de redução = sim, projeto de compensação ativo = não.
+
+Passo a passo (com prints)
+
+Abrir SWI-Prolog e carregar o sistema:
+
+?- ['src/main.pl'].
+
+
+(Print 1: prompt após carregar main.pl)
+
+Iniciar:
+
+?- start.
+
+
+(Print 2: Menu do sistema aparecendo)
+
+Selecionar 1 (Executar avaliação).
+(Print 3: Pergunta "Setor (industria/energia/...)": inserir industria)
+
+Entradas:
+
+Setor: industria
+
+Emissão reportada: 1500
+
+Compensações anteriores: 200
+
+Possui plano de redução? s
+
+Projeto de compensação ativo? n
+(Prints 4–8: cada entrada e retorno do sistema)
+
+Sistema exibe bloco [Explicacao] e RESULTADO.
+(Print 9: bloco de explicação com trilha de regras)
+
+Resultado esperado (conferência)
+
+Emissão líquida: 1500 - 200 = 1300 tCO2e.
+
+Quota (industria) = 1000 tCO2e.
+
+Como 1300 > 1000 → Risco = alto.
+
+Recomendação esperada: [reduzir_emissao, comprar_creditos, revisar_estrategia].
+
+Créditos sugeridos = 1300 - 1000 = 300 tCO2e.
+
+Grupo(s) responsavel(is) = [sustainability_team, finance].
+
+Prazo sugerido = 7 dias (prazo_fator para risco alto).
+
+Resultado:
+resultado(classificacao(alto), recomendacao([reduzir_emissao, comprar_creditos, revisar_estrategia]), creditos_sugeridos(300), grupo([sustainability_team, finance]), prazo_dias(7))
+
+Conclusão
+
+O sistema classificou corretamente o emissor como de risco alto, sugeriu redução de emissões e compra de créditos para compensar o excedente de 300 tCO2e, e direcionou o caso aos times de sustentabilidade e financeiro.
